@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        <h3 class="mb-0">Panel de Control</h3>
+    </div>
+    <div class="card-body text-center">
+        <h2>¡Hola, {{ nombre }}!</h2>
+        <p class="lead">Bienvenido a tu panel de control</p>
+
+        <div class="mt-4">
+            <div class="alert alert-success">
+                <h5>Información de tu cuenta:</h5>
+                <p><strong>Usuario:</strong> {{ username }}</p>
+                <p><strong>Nombre:</strong> {{ nombre }}</p>
+                <p>Sesión iniciada correctamente</p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Cerrar Sesión</a>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Volver al Inicio</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
